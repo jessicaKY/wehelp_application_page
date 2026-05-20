@@ -1,0 +1,158 @@
+:root {
+  --bg: #f2f3f6;
+  --card-bg: #ffffff;
+  --left-color: #5c28ff; /* purple */
+  --accent: #5c28ff;
+  --text: #22263a;
+  --muted: #5a6276;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.page-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+.card {
+  width: 100%;
+  max-width: 1100px;
+  height: 640px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(20, 30, 60, 0.08);
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  overflow: hidden;
+}
+
+/* left panel */
+.left-panel {
+  background: linear-gradient(180deg, var(--left-color), #3f16d9);
+  color: #fff;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.brand-logo {
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  font-size: 1.1rem;
+}
+.avatar-wrapper {
+  margin: 24px 0;
+  padding: 0 18px;
+}
+.avatar {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  display: block;
+}
+.contact {
+  align-self: flex-end;
+}
+.contact-title {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+}
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.contact-item .label {
+  font-size: 12px;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.contact-item .value {
+  font-weight: 600;
+  margin-top: 6px;
+}
+.icons {
+  margin-top: 6px;
+  opacity: 0.9;
+}
+
+/* right panel */
+.right-panel {
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.right-header h1 {
+  margin: 0 0 16px;
+  font-size: 1.4rem;
+}
+
+.qa-scroll {
+  flex: 1;
+  background: transparent;
+  padding-right: 6px;
+  overflow-y: auto;
+  min-height: 0;
+  max-height: calc(100% - 56px);
+}
+.qa {
+  padding: 12px 6px;
+  border-bottom: 1px solid #f0f0f3;
+}
+.qa h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--text);
+}
+.qa p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+/* custom scrollbar for WebKit */
+.qa-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.qa-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.qa-scroll::-webkit-scrollbar-thumb {
+  background: rgba(90, 96, 128, 0.18);
+  border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+  .card {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .left-panel {
+    order: 2;
+    padding: 20px;
+  }
+  .right-panel {
+    order: 1;
+    padding: 20px;
+  }
+  .page-bg {
+    padding: 20px;
+  }
+}
